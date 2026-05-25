@@ -1,0 +1,22 @@
+# On Windows, `just` defaults to cmd.exe.  To use PowerShell instead,
+# uncomment the line below (requires PowerShell Core / pwsh):
+# set shell := ["pwsh", "-c"]
+
+default:
+    just --list
+
+# Install dependencies
+setup:
+    uv sync
+
+# Run locally without Docker
+run: setup
+    uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Run with Docker Compose
+docker-up:
+    docker compose up --build
+
+# Stop Docker Compose
+docker-down:
+    docker compose down
